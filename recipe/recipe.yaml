@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: yac
-  version: "3.21.0"
+  version: "3.22.0"
   build: 0
   mpi: ${{ mpi | default("mpich") }}
   mpi_prefix: mpi_${{ mpi }}
@@ -13,7 +13,7 @@ package:
 
 source:
   url: https://github.com/pism/${{ name }}-mirror/archive/v${{ version }}.tar.gz
-  sha256: 5079e65480b701b5b622505154c8fa2738de1dfdb9500f126096783e5968da1c
+  sha256: 1a96ebf434884d3a75d7a80594512b413ca0ec525e0eba758ffba320d79f6881
 
 build:
   number: ${{ build }}
@@ -33,7 +33,7 @@ requirements:
     - ${{ stdlib('c') }}
     - cmake
     - make
-    - pkg-config
+    - pkgconf
     - if: build_platform != host_platform
       then:
         # openmpi's mpicc/mpifort wrappers are compiled binaries for the target
