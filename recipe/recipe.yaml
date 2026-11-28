@@ -33,7 +33,7 @@ requirements:
     - ${{ stdlib('c') }}
     - cmake
     - make
-    - pkg-config
+    - pkgconf
     - if: build_platform != host_platform
       then:
         # openmpi's mpicc/mpifort wrappers are compiled binaries for the target
