@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: yac
-  version: "3.22.0"
+  version: "3.22.1"
   build: 0
   mpi: ${{ mpi | default("mpich") }}
   mpi_prefix: mpi_${{ mpi }}
@@ -13,7 +13,7 @@ package:
 
 source:
   url: https://github.com/pism/${{ name }}-mirror/archive/v${{ version }}.tar.gz
-  sha256: 1a96ebf434884d3a75d7a80594512b413ca0ec525e0eba758ffba320d79f6881
+  sha256: a5c1e7dc2f23be58dbb7e2a9f88c1cea4c385d293a920fe5fb5e01dcff4184b0
 
 build:
   number: ${{ build }}
