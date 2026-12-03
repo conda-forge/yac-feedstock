@@ -3,7 +3,7 @@ schema_version: 1
 context:
   name: yac
   version: "3.22.1"
-  build: 0
+  build: 1
   mpi: ${{ mpi | default("mpich") }}
   mpi_prefix: mpi_${{ mpi }}
 
@@ -55,6 +55,9 @@ requirements:
     - numpy
     - libfyaml
     - libgfortran
+    # YAC reads and writes NetCDF serially (no nc_open_par); the MPI variant only
+    # keeps hdf5 and libnetcdf consistent with the MPI flavour of the rest of the env.
+    - libnetcdf * ${{ mpi_prefix }}_*
     - if: linux
       then:
         - libopenblas * *openmp*
@@ -109,6 +112,13 @@ tests:
       run:
         - pip
         - numpy
+  - script:
+      - if: build_platform == host_platform
+        then:
+          - python test_netcdf_weights.py
+    files:
+      recipe:
+        - test_netcdf_weights.py
 
 about:
   homepage: https://gitlab.dkrz.de/dkrz-sw/yac
